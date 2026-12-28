@@ -18,17 +18,17 @@ The package author receives no data and has no access to your container.
 In Xcode, choose **File → Add Package Dependencies…**, enter:
 
 ```
-https://github.com/Tom4259/SwiftUIFeatureBugReport
+https://github.com/hocgin/SwiftUIFeatureBugReport
 ```
 
-Use the **Up to Next Major Version** rule starting at `2.0.0`.
+Use the **Up to Next Major Version** rule starting at `2.0.6`.
 
 Or add the package in `Package.swift`:
 
 ```swift
 .package(
-    url: "https://github.com/Tom4259/SwiftUIFeatureBugReport",
-    from: "2.0.0"
+    url: "https://github.com/hocgin/SwiftUIFeatureBugReport",
+    from: "2.0.6"
 )
 ```
 
@@ -231,7 +231,10 @@ helper, which resolves a semantic `feedback.<area>.<name>` key (for example
 
 - `en.lproj/Localizable.strings` — the source language, key → English.
 - `en.lproj/Localizable.stringsdict` — plural variants (vote counts, queue counts).
-- `zh-Hans.lproj/Localizable.strings` — 简体中文.
+- Each translated `Localizable.strings` covers all keys, including counts. Available locales
+  include Dutch (`nl`), French (`fr`), German (`de`), Italian (`it`), Japanese (`ja`), Korean (`ko`),
+  Portuguese (`pt`), Romanian (`ro`), Russian (`ru`), Simplified Chinese (`zh-Hans`), Spanish (`es`),
+  Traditional Chinese (`zh-Hant`) and Vietnamese (`vi`).
 
 Interpolated calls carry their arguments in the key, so `"feedback.badge.fixedIn \(version)"`
 looks up `feedback.badge.fixedIn %@`; integer arguments pick up plural rules from the
@@ -239,7 +242,7 @@ looks up `feedback.badge.fixedIn %@`; integer arguments pick up plural rules fro
 honest in both directions: a renamed or orphaned key fails the test suite.
 
 To add a language, copy the `zh-Hans.lproj` folder, translate the values, and rename the folder to
-the new locale — SwiftPM picks the folder up automatically.
+the new locale — SwiftPM picks the folder up automatically. Add the locale to `languagesStayInSync` in `LocalizationKeysTests`.
 
 Push notification keys are the one exception: they are resolved by the *host app* at notification
 display time (see [step 4](#4-notification-strings--nothing-to-do)), so they remain English

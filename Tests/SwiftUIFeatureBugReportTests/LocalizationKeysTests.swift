@@ -4,7 +4,7 @@
 //
 //  Guards the key-based catalogue: every `L10n.t("…")` call site must resolve to exactly one
 //  entry in Resources/en.lproj, every catalogue entry must still be referenced by code, and
-//  zh-Hans must cover the same key set. Without this, a renamed key or a deleted call site
+//  all translations must cover the same key set. Without this, a renamed key or a deleted call site
 //  would surface at runtime as a raw key on screen.
 //
 
@@ -117,14 +117,14 @@ struct LocalizationKeysTests {
         }
     }
 
-    @Test("zh-Hans covers exactly the en key set")
-    func languagesStayInSync() throws {
-
+    // 每种语言都必须覆盖英文目录中的普通文案和计数文案。
+    @Test("All translations match the English keys", arguments: [
+        "nl", "fr", "de", "it", "ja", "ko", "pt", "ro", "ru", "zh-Hans", "es", "zh-Hant", "vi"
+    ])
+    func languagesStayInSync(language: String) throws {
         let en = try Self.catalogueKeys(language: "en")
-        let zh = try Self.catalogueKeys(language: "zh-Hans")
-
-        #expect(en.subtracting(zh).isEmpty, "missing zh-Hans entries: \(en.subtracting(zh).sorted())")
-        #expect(zh.subtracting(en).isEmpty, "zh-Hans entries with no en counterpart: \(zh.subtracting(en).sorted())")
+        let translated = try Self.catalogueKeys(language: language)
+        #expect(translated == en)
     }
 
     @Test("Lookups resolve against the package bundle, not the raw key")
