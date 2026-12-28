@@ -19,6 +19,7 @@ struct ImageAttachmentPicker: View {
     @Binding var imageData: [Data]
 
     @State private var isImporting = false
+    @State private var editingItem: EditingAttachmentItem?
 
     #if os(iOS)
     @State private var selections: [PhotosPickerItem] = []
@@ -42,6 +43,10 @@ struct ImageAttachmentPicker: View {
                     .foregroundStyle(.secondary)
             }
         }
+        .modifier(AnnotationEditorPresentationModifier(
+            editingItem: $editingItem,
+            imageData: $imageData
+        ))
     }
 
     @ViewBuilder private var thumbnails: some View {
@@ -56,11 +61,25 @@ struct ImageAttachmentPicker: View {
 
                         ZStack(alignment: .topTrailing) {
 
-                            preview
-                                .resizable()
-                                .scaledToFill()
-                                .frame(width: 96, height: 96)
-                                .clipShape(.rect(cornerRadius: 8))
+                            Button {
+                                editingItem = EditingAttachmentItem(index: index, data: data)
+                            } label: {
+                                ZStack(alignment: .bottomTrailing) {
+                                    preview
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: 96, height: 96)
+                                        .clipShape(.rect(cornerRadius: 8))
+
+                                    Image(systemName: "pencil.circle.fill")
+                                        .font(.system(size: 18))
+                                        .symbolRenderingMode(.palette)
+                                        .foregroundStyle(.white, Color.black.opacity(0.65))
+                                        .padding(4)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityHint(L10n.t("feedback.image.editHint"))
 
                             Button(action: { imageData.remove(at: index) },
                                    label: { Image(systemName: "xmark.circle.fill").symbolRenderingMode(.hierarchical) })
@@ -150,6 +169,37 @@ struct ImageAttachmentPicker: View {
         NSImage(data: data).map { Image(nsImage: $0) }
         #else
         nil
+        #endif
+    }
+}
+
+private struct EditingAttachmentItem: Identifiable {
+    let id = UUID()
+    let index: Int
+    let data: Data
+}
+
+private struct AnnotationEditorPresentationModifier: ViewModifier {
+    @Binding var editingItem: EditingAttachmentItem?
+    @Binding var imageData: [Data]
+
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        content.fullScreenCover(item: $editingItem) { item in
+            ImageAnnotationEditorView(originalData: item.data) { updatedData in
+                if imageData.indices.contains(item.index) {
+                    imageData[item.index] = updatedData
+                }
+            }
+        }
+        #else
+        content.sheet(item: $editingItem) { item in
+            ImageAnnotationEditorView(originalData: item.data) { updatedData in
+                if imageData.indices.contains(item.index) {
+                    imageData[item.index] = updatedData
+                }
+            }
+        }
         #endif
     }
 }
