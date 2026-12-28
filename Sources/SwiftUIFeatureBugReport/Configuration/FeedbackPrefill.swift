@@ -15,6 +15,12 @@ public struct FeedbackPrefill: Sendable {
     public var body: String?
     public var type: FeedbackType?
 
+    /// Pre-attached image payloads (for example, a captured screenshot) shown in the form's
+    /// attachment picker when `FeedbackConfiguration.allowImageAttachments` is enabled.
+    ///
+    /// Capped at `FeedbackRequest.maximumImages` when loaded into `FeedbackFormView`.
+    public var imageData: [Data]
+
     /// Developer-supplied key/value pairs stored on the private `RequestMetadata` record.
     ///
     /// Shown to the user in full before submission (there is no hidden collection here) but not
@@ -24,11 +30,13 @@ public struct FeedbackPrefill: Sendable {
     public init(title: String? = nil,
                 body: String? = nil,
                 type: FeedbackType? = nil,
+                imageData: [Data] = [],
                 metadata: [String: String] = [:]) {
 
         self.title = title
         self.body = body
         self.type = type
+        self.imageData = imageData
         self.metadata = metadata
     }
 }

@@ -15,7 +15,7 @@ public struct FeedbackFormView: View {
     @State private var type: FeedbackType
     @State private var title: String
     @State private var body_: String
-    @State private var imageData: [Data] = []
+    @State private var imageData: [Data]
 
     @State private var isSubmitting = false
     @State private var showSuccess = false
@@ -58,6 +58,18 @@ public struct FeedbackFormView: View {
         _type = State(initialValue: prefill?.type ?? initialType)
         _title = State(initialValue: prefill?.title ?? "")
         _body_ = State(initialValue: prefill?.body ?? "")
+        _imageData = State(initialValue: Self.resolvedInitialImages(
+            from: prefill?.imageData ?? [],
+            allowImageAttachments: store.configuration.allowImageAttachments
+        ))
+    }
+
+    nonisolated static func resolvedInitialImages(
+        from imageData: [Data],
+        allowImageAttachments: Bool
+    ) -> [Data] {
+        guard allowImageAttachments else { return [] }
+        return Array(imageData.filter { !$0.isEmpty }.prefix(FeedbackRequest.maximumImages))
     }
 
     /// Title and body are both required. This stays required whatever a `FeedbackPrefill` supplied -
