@@ -46,17 +46,22 @@ public struct FeedbackConfiguration: Sendable {
     /// attached before this was turned off still display.
     public let allowImageAttachments: Bool
 
+    /// 上传图片附件时的压缩策略（默认长边 ≤ 1600px、单张 ≤ 500 KB）
+    public let imageCompression: FeedbackImageCompression
+
     public init(containerIdentifier: String,
                 developerUserRecordIDs: [String] = [],
                 reportThreshold: Int = 3,
                 allowComments: Bool = true,
-                allowImageAttachments: Bool = true) {
+                allowImageAttachments: Bool = true,
+                imageCompression: FeedbackImageCompression = .standard) {
 
         self.containerIdentifier = containerIdentifier
         self.developerUserRecordIDs = developerUserRecordIDs
         self.reportThreshold = reportThreshold
         self.allowComments = allowComments
         self.allowImageAttachments = allowImageAttachments
+        self.imageCompression = imageCompression
     }
 
 }

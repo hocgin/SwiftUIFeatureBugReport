@@ -228,7 +228,10 @@ import Observation
 
         if !attachments.isEmpty {
 
-            seeded[FieldKey.images] = try FeedbackImage.prepareForUpload(attachments).map { CKAsset(fileURL: $0) }
+            seeded[FieldKey.images] = try FeedbackImage.prepareForUpload(
+                attachments,
+                configuration: container.configuration.imageCompression
+            ).map { CKAsset(fileURL: $0) }
         }
 
         do {
