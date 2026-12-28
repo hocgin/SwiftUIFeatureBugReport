@@ -234,7 +234,6 @@
 "feedback.image.editor.saveText" = "保存";
 "feedback.image.editor.textAlertTitle" = "文字标注";
 "feedback.image.editor.textPlaceholder" = "输入标注文字";
-"feedback.image.editor.title" = "编辑图片";
 "feedback.image.editor.tool.arrow" = "箭头";
 "feedback.image.editor.tool.mosaic" = "打码";
 "feedback.image.editor.tool.pen" = "画笔";

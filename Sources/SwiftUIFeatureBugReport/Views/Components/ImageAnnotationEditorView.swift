@@ -41,8 +41,6 @@ struct ImageAnnotationEditorView: View {
                 bottomToolbar
             }
             .background(Color.black)
-            .navigationTitle(L10n.t("feedback.image.editor.title"))
-            .inlineNavigationTitle()
             #if !os(macOS)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
@@ -84,8 +82,8 @@ struct ImageAnnotationEditorView: View {
                             ProgressView()
                                 .controlSize(.small)
                         } else {
-                            Text(L10n.t("feedback.image.editor.done"))
-                                .fontWeight(.semibold)
+                            Label(L10n.t("feedback.image.editor.done"), systemImage: "checkmark")
+                                .labelStyle(.iconOnly)
                         }
                     }
                     .disabled(baseImage == nil || isExporting)

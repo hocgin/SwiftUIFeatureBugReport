@@ -234,7 +234,6 @@
 "feedback.image.editor.saveText" = "Save";
 "feedback.image.editor.textAlertTitle" = "Text Annotation";
 "feedback.image.editor.textPlaceholder" = "Enter label text";
-"feedback.image.editor.title" = "Edit Image";
 "feedback.image.editor.tool.arrow" = "Arrow";
 "feedback.image.editor.tool.mosaic" = "Mosaic";
 "feedback.image.editor.tool.pen" = "Pen";
